@@ -1,0 +1,10 @@
+package com.example.wohnungskosten_manager.repository;
+
+import com.example.wohnungskosten_manager.model.Apartment;
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface ApartmentRepository extends MongoRepository<Apartment, ObjectId> {
+}
