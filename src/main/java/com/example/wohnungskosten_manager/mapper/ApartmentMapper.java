@@ -1,6 +1,7 @@
-package com.example.wohnungskosten_manager.model;
+package com.example.wohnungskosten_manager.mapper;
 
 import com.example.wohnungskosten_manager.dto.ApartmentRequestDto;
+import com.example.wohnungskosten_manager.model.Apartment;
 
 public class ApartmentMapper {
 

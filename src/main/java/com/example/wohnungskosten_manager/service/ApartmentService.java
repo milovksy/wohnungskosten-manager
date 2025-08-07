@@ -2,7 +2,7 @@ package com.example.wohnungskosten_manager.service;
 
 import com.example.wohnungskosten_manager.dto.ApartmentRequestDto;
 import com.example.wohnungskosten_manager.model.Apartment;
-import com.example.wohnungskosten_manager.model.ApartmentMapper;
+import com.example.wohnungskosten_manager.mapper.ApartmentMapper;
 import com.example.wohnungskosten_manager.repository.ApartmentRepository;
 import org.bson.types.ObjectId;
 import org.slf4j.Logger;
