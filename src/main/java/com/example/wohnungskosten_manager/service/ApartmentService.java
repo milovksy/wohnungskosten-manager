@@ -2,8 +2,9 @@ package com.example.wohnungskosten_manager.service;
 
 import com.example.wohnungskosten_manager.dto.ApartmentRequestDto;
 import com.example.wohnungskosten_manager.model.Apartment;
-import com.example.wohnungskosten_manager.mapper.ApartmentMapper;
 import com.example.wohnungskosten_manager.repository.ApartmentRepository;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.bson.types.ObjectId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,9 +17,11 @@ public class ApartmentService {
     private static final Logger LOGGER = LoggerFactory.getLogger(ApartmentService.class);
 
     private final ApartmentRepository apartmentRepository;
+    private final ObjectMapper objectMapper;
 
-    public ApartmentService(ApartmentRepository apartmentRepository) {
+    public ApartmentService(ApartmentRepository apartmentRepository, ObjectMapper objectMapper) {
         this.apartmentRepository = apartmentRepository;
+        this.objectMapper = objectMapper;
     }
 
     public List<Apartment> allApartments() {
@@ -29,7 +32,8 @@ public class ApartmentService {
         return apartmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Apartment not found" + id));
     }
 
-    public Apartment saveEntry(Apartment apartment) {
+    public Apartment saveEntry(ApartmentRequestDto dto) {
+        Apartment apartment = objectMapper.convertValue(dto, Apartment.class);
         return apartmentRepository.save(apartment);
     }
 
@@ -40,9 +44,9 @@ public class ApartmentService {
         apartmentRepository.deleteById(id);
     }
 
-    public Apartment updateEntry(ObjectId id, ApartmentRequestDto dto) {
+    public Apartment updateEntry(ObjectId id, ApartmentRequestDto dto) throws JsonMappingException {
         Apartment apartment = apartmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Apartment not found" + id));
-        ApartmentMapper.toExistingEntity(dto, apartment);
+        objectMapper.updateValue(apartment, dto);
         return apartmentRepository.save(apartment);
     }
 

@@ -2,10 +2,12 @@ package com.example.wohnungskosten_manager.controller;
 
 import com.example.wohnungskosten_manager.model.Apartment;
 import com.example.wohnungskosten_manager.dto.ApartmentRequestDto;
-import com.example.wohnungskosten_manager.mapper.ApartmentMapper;
 import com.example.wohnungskosten_manager.service.ApartmentService;
+import com.fasterxml.jackson.databind.JsonMappingException;
 import jakarta.validation.Valid;
 import org.bson.types.ObjectId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -24,6 +26,7 @@ import java.util.List;
 public class ApplicationController {
 
     private final ApartmentService apartmentService;
+    static final Logger LOGGER = LoggerFactory.getLogger(ApplicationController.class);
 
     public ApplicationController(ApartmentService apartmentService) {
         this.apartmentService = apartmentService;
@@ -41,7 +44,7 @@ public class ApplicationController {
 
     @PostMapping
     public ResponseEntity<Apartment> createEntry(@Valid @RequestBody ApartmentRequestDto dto) {
-        Apartment savedEnty = apartmentService.saveEntry(ApartmentMapper.toEntity(dto));
+        Apartment savedEnty = apartmentService.saveEntry(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedEnty);
     }
 
@@ -53,7 +56,12 @@ public class ApplicationController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Apartment> updateEntry(@PathVariable String id, @Valid @RequestBody ApartmentRequestDto dto) {
-        Apartment update = apartmentService.updateEntry(new ObjectId(id), dto);
-        return ResponseEntity.ok(update);
+        try {
+            Apartment update = apartmentService.updateEntry(new ObjectId(id), dto);
+            return ResponseEntity.ok(update);
+        } catch (JsonMappingException e) {
+            LOGGER.warn("Failed to map DTO to Apartment entity for update: {}", e.getMessage(), e);
+            return ResponseEntity.badRequest().build();
+        }
     }
 }
