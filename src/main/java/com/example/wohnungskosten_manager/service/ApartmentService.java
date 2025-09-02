@@ -24,12 +24,13 @@ public class ApartmentService {
         this.objectMapper = objectMapper;
     }
 
-    public List<Apartment> allApartments() {
+    public List<Apartment> getApartments() {
         return apartmentRepository.findAll();
     }
 
-    public Apartment entryById(ObjectId id) {
-        return apartmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Apartment not found" + id));
+    public Apartment getEntryById(ObjectId id) {
+        return apartmentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Apartment not found" + id));
     }
 
     public Apartment saveEntry(ApartmentRequestDto dto) {
@@ -45,7 +46,8 @@ public class ApartmentService {
     }
 
     public Apartment updateEntry(ObjectId id, ApartmentRequestDto dto) throws JsonMappingException {
-        Apartment apartment = apartmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Apartment not found" + id));
+        Apartment apartment = apartmentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Apartment not found" + id));
         objectMapper.updateValue(apartment, dto);
         return apartmentRepository.save(apartment);
     }

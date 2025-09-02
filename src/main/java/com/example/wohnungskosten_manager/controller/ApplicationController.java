@@ -34,12 +34,12 @@ public class ApplicationController {
 
     @GetMapping
     public ResponseEntity<List<Apartment>> findAll() {
-        return new ResponseEntity<>(apartmentService.allApartments(), HttpStatus.OK);
+        return new ResponseEntity<>(apartmentService.getApartments(), HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Apartment> getById(@PathVariable ObjectId id) {
-        return ResponseEntity.ok(apartmentService.entryById(id));
+        return ResponseEntity.ok(apartmentService.getEntryById(id));
     }
 
     @PostMapping
