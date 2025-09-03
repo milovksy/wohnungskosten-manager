@@ -8,7 +8,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -22,20 +21,20 @@ import static org.mockito.Mockito.verify;
 class ApartmentServiceTest {
 
     @InjectMocks
-    private ApartmentService service;
+    ApartmentService service;
 
     @Mock
     ApartmentRepository repository;
 
     @Test
-    void shouldReturnAllApartments() {
+    void shouldReturnAllEntries() {
         Apartment apartment1 = new Apartment();
         apartment1.setDescription("description1");
         Apartment apartment2 = new Apartment();
         apartment2.setDescription("description2");
         given(repository.findAll()).willReturn(List.of(apartment1, apartment2));
 
-        var result = service.getApartments();
+        var result = service.getEntries();
 
         assertEquals(2, result.size());
         assertEquals("description1", result.getFirst().getDescription());
@@ -44,7 +43,7 @@ class ApartmentServiceTest {
     }
 
     @Test
-    void shouldReturnApartmentById() {
+    void shouldReturnEntryById() {
         ObjectId id = ObjectId.get();
         var apartment = new Apartment();
         apartment.setId(id);

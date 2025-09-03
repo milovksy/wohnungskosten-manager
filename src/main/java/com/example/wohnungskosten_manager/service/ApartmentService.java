@@ -24,7 +24,7 @@ public class ApartmentService {
         this.objectMapper = objectMapper;
     }
 
-    public List<Apartment> getApartments() {
+    public List<Apartment> getEntries() {
         return apartmentRepository.findAll();
     }
 
@@ -33,9 +33,12 @@ public class ApartmentService {
                 .orElseThrow(() -> new RuntimeException("Apartment not found" + id));
     }
 
+    private Apartment convertEntry(ApartmentRequestDto dto) {
+        return objectMapper.convertValue(dto, Apartment.class);
+    }
+
     public Apartment saveEntry(ApartmentRequestDto dto) {
-        Apartment apartment = objectMapper.convertValue(dto, Apartment.class);
-        return apartmentRepository.save(apartment);
+        return apartmentRepository.save(convertEntry(dto));
     }
 
     public void deleteEntry(ObjectId id) {

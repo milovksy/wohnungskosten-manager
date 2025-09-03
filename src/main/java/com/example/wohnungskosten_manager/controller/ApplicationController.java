@@ -34,7 +34,7 @@ public class ApplicationController {
 
     @GetMapping
     public ResponseEntity<List<Apartment>> findAll() {
-        return new ResponseEntity<>(apartmentService.getApartments(), HttpStatus.OK);
+        return new ResponseEntity<>(apartmentService.getEntries(), HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
