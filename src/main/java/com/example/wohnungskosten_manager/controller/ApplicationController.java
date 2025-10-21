@@ -44,8 +44,8 @@ public class ApplicationController {
 
     @PostMapping
     public ResponseEntity<Apartment> createEntry(@Valid @RequestBody ApartmentRequestDto dto) {
-        Apartment savedEnty = apartmentService.saveEntry(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedEnty);
+        Apartment apartment = apartmentService.createEntry(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(apartment);
     }
 
     @DeleteMapping("/{id}")
@@ -57,8 +57,8 @@ public class ApplicationController {
     @PutMapping("/{id}")
     public ResponseEntity<Apartment> updateEntry(@PathVariable String id, @Valid @RequestBody ApartmentRequestDto dto) {
         try {
-            Apartment update = apartmentService.updateEntry(new ObjectId(id), dto);
-            return ResponseEntity.ok(update);
+            Apartment apartment = apartmentService.updateEntry(new ObjectId(id), dto);
+            return ResponseEntity.ok(apartment);
         } catch (JsonMappingException e) {
             LOGGER.warn("Failed to map DTO to Apartment entity for update: {}", e.getMessage(), e);
             return ResponseEntity.badRequest().build();
