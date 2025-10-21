@@ -43,8 +43,8 @@ public class ApplicationController {
     }
 
     @PostMapping
-    public ResponseEntity<Apartment> createEntry(@Valid @RequestBody ApartmentRequestDto dto) {
-        Apartment apartment = apartmentService.createEntry(dto);
+    public ResponseEntity<Apartment> saveEntry(@Valid @RequestBody ApartmentRequestDto dto) {
+        Apartment apartment = apartmentService.saveEntry(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(apartment);
     }
 

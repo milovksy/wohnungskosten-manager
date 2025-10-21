@@ -24,7 +24,7 @@ public class ApartmentService {
         this.objectMapper = objectMapper;
     }
 
-    public Apartment createEntry(ApartmentRequestDto dto) {
+    public Apartment saveEntry(ApartmentRequestDto dto) {
         return apartmentRepository.save(convertEntry(dto));
     }
 
