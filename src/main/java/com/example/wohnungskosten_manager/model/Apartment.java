@@ -28,7 +28,7 @@ public class Apartment implements Serializable {
     private LocalDate date;
     private String type;
     private String description;
-    private int amount;
+    private String amount;
     private String category;
     private List<String> tags;
     private String userId;

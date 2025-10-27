@@ -8,7 +8,6 @@ import com.example.wohnungskosten_manager.service.ApartmentService;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
 import org.apache.wicket.markup.html.form.Form;
-import org.apache.wicket.markup.html.form.NumberTextField;
 import org.apache.wicket.markup.repeater.Item;
 import org.apache.wicket.markup.repeater.RefreshingView;
 import org.apache.wicket.model.IModel;
@@ -21,7 +20,7 @@ import org.apache.wicket.markup.html.form.TextField;
 import java.time.LocalDate;
 import java.util.Iterator;
 
-public class ApartmentsPage extends WebPage  {
+public class ApartmentsPage extends WebPage {
 
     @SpringBean
     private ApartmentService service;
@@ -30,7 +29,7 @@ public class ApartmentsPage extends WebPage  {
     private static final String CATEGORY = "category";
 
     private final IModel<ApartmentRequestDto> formModel =
-            new Model<>(new ApartmentRequestDto(LocalDate.now(), "RENT", "", 0, "default", null, "user-1"));
+            new Model<>(new ApartmentRequestDto(LocalDate.now(), "RENT", "", "", "default", null, "user-1"));
 
     public ApartmentsPage() {
         add(new RefreshingView<Apartment>("rows") {
@@ -47,7 +46,7 @@ public class ApartmentsPage extends WebPage  {
                 item.add(new Label("date", a.getDate().toString()));
                 item.add(new Label("type", a.getType()));
                 item.add(new Label(DESCRIPTION, a.getDescription()));
-                item.add(new Label(AMOUNT, String.valueOf(a.getAmount())));
+                item.add(new Label(AMOUNT, a.getAmount() + "€"));
                 item.add(new Label(CATEGORY, a.getCategory()));
                 item.add(new AjaxLink<Void>("del") {
                     @Override
@@ -63,7 +62,7 @@ public class ApartmentsPage extends WebPage  {
             @Override
             protected void onSubmit() {
                 service.saveEntry(getModelObject());
-                formModel.setObject(new ApartmentRequestDto(LocalDate.now(), "RENT", "", 0, "default", null, "user-1"));
+                formModel.setObject(new ApartmentRequestDto(LocalDate.now(), "RENT", "", "", "default", null, "user-1"));
             }
         };
         form.add(new TextField<>("date", new PropertyModel<>(formModel, "date"), LocalDate.class).setRequired(true));
@@ -71,7 +70,7 @@ public class ApartmentsPage extends WebPage  {
         form.add(new TextField<String>(DESCRIPTION, new PropertyModel<>(formModel, DESCRIPTION)).setRequired(true));
         form.add(new TextField<>(CATEGORY, new PropertyModel<>(formModel, CATEGORY)));
         form.add(new TextField<>("userId", new PropertyModel<>(formModel, "userId")).setRequired(true));
-        form.add(new NumberTextField<Integer>(AMOUNT, new PropertyModel<>(formModel, AMOUNT)).setRequired(true));
+        form.add(new TextField<String>(AMOUNT, new PropertyModel<>(formModel, AMOUNT)).setRequired(true));
         add(form);
     }
 }

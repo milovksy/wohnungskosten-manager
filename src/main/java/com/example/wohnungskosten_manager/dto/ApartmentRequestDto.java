@@ -24,8 +24,8 @@ public class ApartmentRequestDto implements Serializable {
     private String type;
     @NotBlank(message = "description should not be blank")
     private String description;
-    @Min(value = 0, message = "amount should not be negative")
-    private int amount;
+    @NotBlank(message = "amount should not be blank")
+    private String amount;
     private String category;
     private List<String> tags;
     @NotBlank(message = "userId should not be blank")
