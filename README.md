@@ -14,4 +14,4 @@ If Auto DevOps is not already enabled for this project, you can [turn it on](htt
 
 This project uses a private MongoDB instance.
 
-If you want to test or contribute, please contact me at **amilovsky@united-internet.de** to receive a temporary `.env` file with credentials.
+If you want to test or contribute, please contact me at **milovsky@web.de** to receive a temporary `.env` file with credentials.

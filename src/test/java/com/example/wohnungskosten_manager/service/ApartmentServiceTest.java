@@ -56,4 +56,6 @@ class ApartmentServiceTest {
         verify(repository).findById(id);
     }
 
+    //TODO - test other REST functionality.
+
 }
