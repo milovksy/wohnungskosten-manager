@@ -7,7 +7,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
-import org.springframework.core.Ordered;
 
 @SpringBootApplication
 public class ApartmentCostManagerApplication {
@@ -25,8 +24,7 @@ public class ApartmentCostManagerApplication {
         var reg = new FilterRegistrationBean<>(filter);
         reg.addUrlPatterns("/ui/*");
         reg.addInitParameter("applicationClassName", WicketApplication.class.getName());
-        reg.setName("wicket-filter");
-        reg.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        reg.setOrder(0);
         return reg;
     }
 

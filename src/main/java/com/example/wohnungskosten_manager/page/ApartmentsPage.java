@@ -1,4 +1,4 @@
-package com.example.wohnungskosten_manager.wicket;
+package com.example.wohnungskosten_manager.page;
 
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.basic.Label;

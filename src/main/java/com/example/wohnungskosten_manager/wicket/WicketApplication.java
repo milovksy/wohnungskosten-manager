@@ -1,5 +1,7 @@
 package com.example.wohnungskosten_manager.wicket;
 
+import com.example.wohnungskosten_manager.page.ApartmentsPage;
+import com.example.wohnungskosten_manager.page.RegistrationPage;
 import org.springframework.context.ApplicationContext;
 import org.apache.wicket.Page;
 import org.apache.wicket.protocol.http.WebApplication;
@@ -23,5 +25,6 @@ public class WicketApplication extends WebApplication {
         super.init();
         getComponentInstantiationListeners().add(new SpringComponentInjector(this, applicationContext));
         mountPage("/ui", ApartmentsPage.class);
+        mountPage("/register", RegistrationPage.class);
     }
 }
