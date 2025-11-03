@@ -15,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 
 @ExtendWith(MockitoExtension.class)
@@ -45,7 +46,7 @@ class ApartmentServiceTest {
     @Test
     void shouldReturnEntryById() {
         ObjectId id = ObjectId.get();
-        var apartment = new Apartment();
+        Apartment apartment = new Apartment();
         apartment.setId(id);
         given(repository.findById(id)).willReturn(Optional.of(apartment));
 
@@ -56,6 +57,30 @@ class ApartmentServiceTest {
         verify(repository).findById(id);
     }
 
-    //TODO - test other REST functionality.
+    @Test
+    void shouldDeleteEntryById() {
+        ObjectId id = ObjectId.get();
+        given(repository.existsById(id)).willReturn(true);
+
+        service.deleteEntry(id);
+
+        verify(repository).existsById(id);
+        verify(repository).deleteById(id);
+        verifyNoMoreInteractions(repository);
+    }
+
+    @Test
+    void shouldWarnAndStillCallDeleteWhenNotExists() {
+        ObjectId id = ObjectId.get();
+        given(repository.existsById(id)).willReturn(false);
+
+        service.deleteEntry(id);
+
+        verify(repository).existsById(id);
+        verify(repository).deleteById(id);
+    }
+
+
+    //TODO - test other service functionality.
 
 }
