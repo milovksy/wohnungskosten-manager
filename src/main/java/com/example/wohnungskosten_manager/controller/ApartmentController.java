@@ -23,12 +23,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/apartment/management")
-public class ApplicationController {
+public class ApartmentController {
 
     private final ApartmentService apartmentService;
-    static final Logger LOGGER = LoggerFactory.getLogger(ApplicationController.class);
+    static final Logger LOGGER = LoggerFactory.getLogger(ApartmentController.class);
 
-    public ApplicationController(ApartmentService apartmentService) {
+    public ApartmentController(ApartmentService apartmentService) {
         this.apartmentService = apartmentService;
     }
 
