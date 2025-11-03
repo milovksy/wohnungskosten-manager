@@ -21,7 +21,7 @@ public class SecurityConfiguration {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/ui/register").permitAll()
-                        .requestMatchers("/ui/*", "/apartment/management").authenticated())
+                        .requestMatchers("/ui", "/ui/**", "/apartment/management").authenticated())
                 .formLogin(from -> from
                         .permitAll()
                         .defaultSuccessUrl("/ui/", true))
